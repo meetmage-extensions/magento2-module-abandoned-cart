@@ -1,0 +1,72 @@
+{
+    "name": "Abandoned Cart Emails",
+    "slug": "abandoned-cart",
+    "version": "1.0.0",
+    "released": null,
+    "packagist": "meetmage/module-abandoned-cart",
+    "description": "Free abandoned cart emails for Magento 2: a sequence of up to three reminders with the cart items, one-click cart restore, one-time discount codes, unsubscribe links and a recovered-revenue report. Runs inside Magento with its own email settings, no paid email service needed.",
+    "shortDescription": "Abandoned cart reminder emails with cart restore, one-time discount codes and a recovered-revenue report",
+    "category": "marketing",
+    "icon": "cart",
+    "features": [
+        {
+            "icon": "clock",
+            "title": "Up to three reminders",
+            "text": "Each email has its own delay, subject, message and template. Delays count from the last change to the cart, so shoppers who come back aren't rushed, and old carts never get the whole sequence at once."
+        },
+        {
+            "icon": "cart",
+            "title": "One-click cart restore",
+            "text": "The Return to your cart button brings guests' carts back straight away. Registered customers sign in and find their cart waiting, with the discount already applied."
+        },
+        {
+            "icon": "tag",
+            "title": "One-time discount codes",
+            "text": "Pick a cart price rule and each cart gets its own single-use code, generated from the rule, so codes can't be shared and the rule's conditions still apply."
+        },
+        {
+            "icon": "check",
+            "title": "Stops at the right time",
+            "text": "Reminders stop when the cart becomes an order, when the same email buys with another cart, when the shopper unsubscribes, or after the cart has been idle for a set number of days."
+        },
+        {
+            "icon": "shield",
+            "title": "Unsubscribe and privacy",
+            "text": "Every email has an unsubscribe link with a confirm button. Optional newsletter-subscribers-only mode, and guest emails are only saved at checkout if you turn it on, with a notice you write."
+        },
+        {
+            "icon": "chart",
+            "title": "Recovered-revenue report",
+            "text": "Carts reminded, emails sent, click-back rate, orders recovered and revenue for the last 30 days and all time, plus a CLI to run the queue or send yourself a test email."
+        }
+    ],
+    "compatibility": {
+        "magento": [
+            "2.4.6",
+            "2.4.7",
+            "2.4.8",
+            "2.4.9"
+        ],
+        "php": [
+            "8.1",
+            "8.2",
+            "8.3",
+            "8.4",
+            "8.5"
+        ],
+        "hyva": true,
+        "hyvaVersion": ">=1.3.0"
+    },
+    "tags": [
+        "abandoned-cart",
+        "abandoned-cart-email",
+        "cart-recovery",
+        "email",
+        "coupon",
+        "hyva"
+    ],
+    "testedOn": "2.4.9",
+    "images": [],
+    "documentation": "https://github.com/meetmage-extensions/magento2-module-abandoned-cart#readme",
+    "status": "in-development"
+}

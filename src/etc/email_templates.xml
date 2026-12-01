@@ -1,0 +1,12 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Email:etc/email_templates.xsd">
+    <!-- The three reminders share one file: subject and message come from the settings.
+         Each id matches the config path of its template field, as the template dropdown expects. -->
+    <template id="meetmage_abandonedcart_email_1_template" label="MeetMage Abandoned Cart: First Email"
+              file="reminder.html" type="html" module="MeetMage_AbandonedCart" area="frontend"/>
+    <template id="meetmage_abandonedcart_email_2_template" label="MeetMage Abandoned Cart: Second Email"
+              file="reminder.html" type="html" module="MeetMage_AbandonedCart" area="frontend"/>
+    <template id="meetmage_abandonedcart_email_3_template" label="MeetMage Abandoned Cart: Third Email"
+              file="reminder.html" type="html" module="MeetMage_AbandonedCart" area="frontend"/>
+</config>

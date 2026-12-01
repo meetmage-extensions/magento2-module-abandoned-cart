@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Store:etc/config.xsd">
+    <default>
+        <meetmage_abandonedcart>
+            <general>
+                <enabled>0</enabled>
+                <identity>sales</identity>
+                <min_subtotal>0</min_subtotal>
+                <max_age_days>7</max_age_days>
+                <audience>all</audience>
+            </general>
+            <guest_capture>
+                <enabled>0</enabled>
+                <notice>We may send you a reminder if you don't finish your order. Unsubscribe any time.</notice>
+            </guest_capture>
+            <email_1>
+                <enabled>1</enabled>
+                <delay_hours>1</delay_hours>
+                <template>meetmage_abandonedcart_email_1_template</template>
+                <subject>You left something in your cart</subject>
+                <message>Your cart is saved. Pick up where you left off whenever you're ready.</message>
+                <coupon>0</coupon>
+            </email_1>
+            <email_2>
+                <enabled>1</enabled>
+                <delay_hours>24</delay_hours>
+                <template>meetmage_abandonedcart_email_2_template</template>
+                <subject>Still thinking it over?</subject>
+                <message>The items in your cart are still available. Questions? Just reply to this email.</message>
+                <coupon>0</coupon>
+            </email_2>
+            <email_3>
+                <enabled>0</enabled>
+                <delay_hours>72</delay_hours>
+                <template>meetmage_abandonedcart_email_3_template</template>
+                <subject>Your cart is waiting, with a little extra</subject>
+                <message>Here's a discount to help you decide. It works once, on this order.</message>
+                <coupon>1</coupon>
+            </email_3>
+            <coupon>
+                <rule_id/>
+                <prefix>CART-</prefix>
+                <length>10</length>
+            </coupon>
+        </meetmage_abandonedcart>
+    </default>
+</config>

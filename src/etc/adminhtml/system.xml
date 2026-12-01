@@ -1,0 +1,197 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:module:Magento_Config:etc/system_file.xsd">
+    <system>
+        <tab id="meetmage" translate="label" sortOrder="400">
+            <label>MeetMage</label>
+        </tab>
+        <section id="meetmage_abandonedcart" translate="label" sortOrder="10"
+                 showInDefault="1" showInWebsite="1" showInStore="1">
+            <class>separator-top</class>
+            <label>Abandoned Cart Emails</label>
+            <tab>meetmage</tab>
+            <resource>MeetMage_AbandonedCart::config</resource>
+            <group id="general" translate="label comment" sortOrder="10"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>General</label>
+                <comment><![CDATA[Reminders are sent by cron every 15 minutes. Results are under
+                    <strong>Marketing &gt; Communications &gt; Abandoned Cart Emails</strong>.]]></comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Enable</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="identity" translate="label" type="select" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email Sender</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Identity</source_model>
+                </field>
+                <field id="min_subtotal" translate="label comment" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Minimum Cart Subtotal</label>
+                    <comment>In the base currency. 0 sends reminders for every cart.</comment>
+                    <validate>validate-zero-or-greater validate-number</validate>
+                </field>
+                <field id="max_age_days" translate="label comment" type="text" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Stop After (Days)</label>
+                    <comment>Carts with no activity for longer than this get no more reminders.</comment>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-60</validate>
+                </field>
+                <field id="audience" translate="label comment" type="select" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Send To</label>
+                    <source_model>MeetMage\AbandonedCart\Model\Source\Audience</source_model>
+                    <comment>Choose subscribers only if your privacy policy needs consent for reminders.</comment>
+                </field>
+            </group>
+            <group id="guest_capture" translate="label comment" sortOrder="20"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Guest Emails</label>
+                <comment><![CDATA[Logged-in customers always have an email address. Guests only have one once they
+                    type it at checkout. With this on, the address is saved to the cart as soon as it is typed
+                    (Luma checkout, which Hyvä Theme stores also use) and the notice below is shown under the
+                    field.]]></comment>
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Save Guest Email at Checkout</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="notice" translate="label" type="textarea" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Notice Under the Email Field</label>
+                    <depends>
+                        <field id="enabled">1</field>
+                    </depends>
+                </field>
+            </group>
+            <group id="email_1" translate="label" sortOrder="30"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>First Email</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Send</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="delay_hours" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Hours After Last Cart Activity</label>
+                    <comment>Counted from the last change to the cart.</comment>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-720</validate>
+                </field>
+                <field id="subject" translate="label" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Subject</label>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="message" translate="label" type="textarea" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Message</label>
+                </field>
+                <field id="coupon" translate="label comment" type="select" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Include a Discount Code</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Needs a cart price rule under Discount Codes below.</comment>
+                </field>
+                <field id="template" translate="label" type="select" sortOrder="60"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="email_2" translate="label" sortOrder="40"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Second Email</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Send</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="delay_hours" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Hours After Last Cart Activity</label>
+                    <comment>Must be more than the first email.</comment>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-720</validate>
+                </field>
+                <field id="subject" translate="label" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Subject</label>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="message" translate="label" type="textarea" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Message</label>
+                </field>
+                <field id="coupon" translate="label comment" type="select" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Include a Discount Code</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Needs a cart price rule under Discount Codes below.</comment>
+                </field>
+                <field id="template" translate="label" type="select" sortOrder="60"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="email_3" translate="label" sortOrder="50"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Third Email</label>
+                <field id="enabled" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Send</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                </field>
+                <field id="delay_hours" translate="label comment" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Hours After Last Cart Activity</label>
+                    <comment>Must be more than the second email.</comment>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-1-720</validate>
+                </field>
+                <field id="subject" translate="label" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Subject</label>
+                    <validate>required-entry</validate>
+                </field>
+                <field id="message" translate="label" type="textarea" sortOrder="40"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Message</label>
+                </field>
+                <field id="coupon" translate="label comment" type="select" sortOrder="50"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Include a Discount Code</label>
+                    <source_model>Magento\Config\Model\Config\Source\Yesno</source_model>
+                    <comment>Needs a cart price rule under Discount Codes below.</comment>
+                </field>
+                <field id="template" translate="label" type="select" sortOrder="60"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Email Template</label>
+                    <source_model>Magento\Config\Model\Config\Source\Email\Template</source_model>
+                </field>
+            </group>
+            <group id="coupon" translate="label comment" sortOrder="60"
+                   showInDefault="1" showInWebsite="1" showInStore="1">
+                <label>Discount Codes</label>
+                <comment><![CDATA[Create a cart price rule under <strong>Marketing &gt; Cart Price Rules</strong>
+                    with Coupon "Specific Coupon", "Use Auto Generation" ticked and Uses per Coupon 1. Each cart
+                    gets its own one-time code from that rule, and the rule's dates and conditions still
+                    apply.]]></comment>
+                <field id="rule_id" translate="label" type="select" sortOrder="10"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Cart Price Rule</label>
+                    <source_model>MeetMage\AbandonedCart\Model\Source\CouponRule</source_model>
+                </field>
+                <field id="prefix" translate="label" type="text" sortOrder="20"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Code Prefix</label>
+                </field>
+                <field id="length" translate="label" type="text" sortOrder="30"
+                       showInDefault="1" showInWebsite="1" showInStore="1">
+                    <label>Code Length</label>
+                    <validate>required-entry validate-digits validate-digits-range digits-range-6-32</validate>
+                </field>
+            </group>
+        </section>
+    </system>
+</config>

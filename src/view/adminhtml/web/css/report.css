@@ -1,0 +1,8 @@
+.meetmage-ac-actions { display: flex; gap: 10px; align-items: center; margin-bottom: 20px; }
+.meetmage-ac-heading { font-size: 1.8rem; margin: 24px 0 12px; }
+.meetmage-ac-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; }
+.meetmage-ac-card { border: 1px solid #e3e3e3; background: #fff; padding: 14px 16px; display: flex; flex-direction: column; gap: 4px; }
+.meetmage-ac-card-strong { border-color: #79a22e; background: #f6fbef; }
+.meetmage-ac-value { font-size: 2.4rem; font-weight: 600; color: #303030; }
+.meetmage-ac-table td { vertical-align: top; }
+.meetmage-ac-muted { color: #777; }

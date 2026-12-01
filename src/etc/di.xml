@@ -1,0 +1,25 @@
+<?xml version="1.0"?>
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <type name="Magento\Framework\Console\CommandListInterface">
+        <arguments>
+            <argument name="commands" xsi:type="array">
+                <item name="meetmage_abandonedcart_run"
+                      xsi:type="object">MeetMage\AbandonedCart\Console\Command\RunCommand</item>
+                <item name="meetmage_abandonedcart_test"
+                      xsi:type="object">MeetMage\AbandonedCart\Console\Command\TestCommand</item>
+            </argument>
+        </arguments>
+    </type>
+    <!-- Lazy-load heavy dependencies so bin/magento stays fast -->
+    <type name="MeetMage\AbandonedCart\Console\Command\RunCommand">
+        <arguments>
+            <argument name="processor" xsi:type="object">MeetMage\AbandonedCart\Model\Processor\Proxy</argument>
+        </arguments>
+    </type>
+    <type name="MeetMage\AbandonedCart\Console\Command\TestCommand">
+        <arguments>
+            <argument name="sender" xsi:type="object">MeetMage\AbandonedCart\Model\Sender\Proxy</argument>
+        </arguments>
+    </type>
+</config>

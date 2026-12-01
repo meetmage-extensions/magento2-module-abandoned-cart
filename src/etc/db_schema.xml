@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<schema xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:Setup/Declaration/Schema/etc/schema.xsd">
+    <!-- One row per abandoned cart that reached the first reminder. No foreign key to quote:
+         Magento's quote cleanup must not erase the recovery history. -->
+    <table name="meetmage_abandoned_cart" resource="checkout" engine="innodb"
+           comment="MeetMage Abandoned Cart Emails">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="int" name="quote_id" unsigned="true" nullable="false" comment="Quote ID"/>
+        <column xsi:type="smallint" name="store_id" unsigned="true" nullable="false" default="0" comment="Store ID"/>
+        <column xsi:type="int" name="customer_id" unsigned="true" nullable="true" comment="Customer ID"/>
+        <column xsi:type="varchar" name="customer_email" nullable="false" length="255"
+                comment="Email"/>
+        <column xsi:type="varchar" name="customer_name" nullable="true" length="255" comment="Name"/>
+        <column xsi:type="smallint" name="emails_sent" unsigned="true" nullable="false" default="0"
+                comment="Emails sent"/>
+        <column xsi:type="timestamp" name="last_sent_at" nullable="true" comment="Last email sent at"/>
+        <column xsi:type="varchar" name="token" nullable="false" length="64" comment="Restore/unsubscribe token"/>
+        <column xsi:type="varchar" name="coupon_code" nullable="true" length="255" comment="Discount code"/>
+        <column xsi:type="timestamp" name="clicked_at" nullable="true" comment="First restore click"/>
+        <column xsi:type="int" name="clicks" unsigned="true" nullable="false" default="0" comment="Restore clicks"/>
+        <column xsi:type="varchar" name="status" nullable="false" length="16" default="active" comment="Status"/>
+        <column xsi:type="decimal" name="cart_total" scale="4" precision="20" nullable="true"
+                comment="Cart base total"/>
+        <column xsi:type="int" name="order_id" unsigned="true" nullable="true" comment="Recovered order ID"/>
+        <column xsi:type="varchar" name="order_increment_id" nullable="true" length="50" comment="Order number"/>
+        <column xsi:type="decimal" name="recovered_amount" scale="4" precision="20" nullable="true"
+                comment="Order base grand total"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created"/>
+        <column xsi:type="timestamp" name="updated_at" nullable="false" default="CURRENT_TIMESTAMP"
+                on_update="true" comment="Updated"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="MEETMAGE_ABANDONED_CART_QUOTE_ID">
+            <column name="quote_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="MEETMAGE_ABANDONED_CART_TOKEN">
+            <column name="token"/>
+        </constraint>
+        <index referenceId="MEETMAGE_ABANDONED_CART_STATUS" indexType="btree">
+            <column name="status"/>
+        </index>
+        <index referenceId="MEETMAGE_ABANDONED_CART_CUSTOMER_EMAIL" indexType="btree">
+            <column name="customer_email"/>
+        </index>
+        <index referenceId="MEETMAGE_ABANDONED_CART_LAST_SENT_AT" indexType="btree">
+            <column name="last_sent_at"/>
+        </index>
+    </table>
+    <table name="meetmage_abandoned_cart_unsubscribe" resource="checkout" engine="innodb"
+           comment="MeetMage Abandoned Cart Emails: unsubscribed addresses">
+        <column xsi:type="int" name="entity_id" unsigned="true" nullable="false" identity="true" comment="ID"/>
+        <column xsi:type="varchar" name="email" nullable="false" length="255" comment="Email (lower case)"/>
+        <column xsi:type="timestamp" name="created_at" nullable="false" default="CURRENT_TIMESTAMP" comment="Created"/>
+        <constraint xsi:type="primary" referenceId="PRIMARY">
+            <column name="entity_id"/>
+        </constraint>
+        <constraint xsi:type="unique" referenceId="MEETMAGE_ABANDONED_CART_UNSUBSCRIBE_EMAIL">
+            <column name="email"/>
+        </constraint>
+    </table>
+</schema>

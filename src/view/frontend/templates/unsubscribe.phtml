@@ -1,0 +1,30 @@
+<?php
+/**
+ * Unsubscribe page (works on Luma and Hyvä: plain HTML, classes from both).
+ *
+ * @var \Magento\Framework\View\Element\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \MeetMage\AbandonedCart\ViewModel\Unsubscribe $viewModel
+ */
+$viewModel = $block->getData('view_model');
+$email = $viewModel->getMaskedEmail();
+$notAffected = __('Order and shipping emails are not affected.');
+?>
+<div class="meetmage-abandoned-cart-unsubscribe" style="max-width:36rem;margin:2rem auto">
+    <?php if (!$viewModel->isValid()): ?>
+        <p><?= $escaper->escapeHtml(__('This link is no longer valid.')) ?></p>
+    <?php elseif ($viewModel->isUnsubscribed()): ?>
+        <p><?= $escaper->escapeHtml(__('%1 will not get any more cart reminder emails from us.', $email)) ?></p>
+        <p><?= $escaper->escapeHtml($notAffected) ?></p>
+    <?php else: ?>
+        <p><?= $escaper->escapeHtml(__('Stop cart reminder emails to %1?', $email)) ?></p>
+        <form method="post" action="<?= $escaper->escapeUrl($viewModel->getConfirmUrl()) ?>">
+            <?= $block->getBlockHtml('formkey') ?>
+            <input type="hidden" name="token" value="<?= $escaper->escapeHtmlAttr($viewModel->getToken()) ?>">
+            <button type="submit" class="action primary btn btn-primary">
+                <span><?= $escaper->escapeHtml(__('Unsubscribe')) ?></span>
+            </button>
+        </form>
+        <p style="margin-top:1rem"><?= $escaper->escapeHtml($notAffected) ?></p>
+    <?php endif; ?>
+</div>

@@ -1,0 +1,43 @@
+<!--@subject {{var subject}} @-->
+<!--@vars {
+"var subject":"Subject",
+"var greeting":"Greeting with the customer's name",
+"var message":"Message from the settings",
+"var items_html|raw":"Cart items table",
+"var coupon_code":"Discount code (empty when none)",
+"var coupon_html|raw":"Discount code box",
+"var restore_url":"Link that brings the cart back",
+"var unsubscribe_url":"Unsubscribe link",
+"var store.frontend_name":"Store name"
+} @-->
+
+{{template config_path="design/email/header_template"}}
+
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr>
+        <td>
+            <p class="greeting">{{var greeting}}</p>
+            <p>{{var message}}</p>
+            {{var items_html|raw}}
+            {{depend coupon_code}}
+                {{var coupon_html|raw}}
+            {{/depend}}
+            <table role="presentation" cellpadding="0" cellspacing="0" style="margin:24px 0">
+                <tr>
+                    <td style="background:#1979c3;border-radius:4px">
+                        <a href="{{var restore_url}}"
+                           style="display:inline-block;padding:12px 24px;color:#ffffff;font-weight:bold;text-decoration:none">
+                            {{trans "Return to your cart"}}
+                        </a>
+                    </td>
+                </tr>
+            </table>
+            <p style="font-size:12px;color:#777">
+                {{trans "You received this email because you left items in your cart at %store_name." store_name=$store.frontend_name}}
+                <a href="{{var unsubscribe_url}}" style="color:#777">{{trans "Unsubscribe from cart reminders"}}</a>
+            </p>
+        </td>
+    </tr>
+</table>
+
+{{template config_path="design/email/footer_template"}}

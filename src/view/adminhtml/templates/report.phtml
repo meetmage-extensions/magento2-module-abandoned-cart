@@ -1,0 +1,109 @@
+<?php
+/**
+ * @var \Magento\Backend\Block\Template $block
+ * @var \Magento\Framework\Escaper $escaper
+ * @var \MeetMage\AbandonedCart\ViewModel\Report $viewModel
+ */
+$viewModel = $block->getData('view_model');
+$totals = $viewModel->getTotals();
+$rows = $viewModel->getRecent();
+$periods = ['recent' => __('Last 30 days'), 'all' => __('All time')];
+$emptyText = __('No reminders sent yet. Carts get their first email after the delay in the settings, once cron runs.');
+?>
+<div class="meetmage-ac">
+    <?php if (!$viewModel->isEnabledAnywhere()): ?>
+        <div class="message message-notice">
+            <?= $escaper->escapeHtml(__('Reminders are switched off.')) ?>
+            <a href="<?= $escaper->escapeUrl($viewModel->getSettingsUrl()) ?>">
+                <?= $escaper->escapeHtml(__('Open the settings')) ?>
+            </a>
+        </div>
+    <?php endif; ?>
+
+    <div class="meetmage-ac-actions">
+        <form method="post" action="<?= $escaper->escapeUrl($viewModel->getRunUrl()) ?>">
+            <?= $block->getBlockHtml('formkey') ?>
+            <button type="submit" class="action-default">
+                <span><?= $escaper->escapeHtml(__('Send Due Reminders Now')) ?></span>
+            </button>
+        </form>
+        <a class="action-default" href="<?= $escaper->escapeUrl($viewModel->getSettingsUrl()) ?>">
+            <?= $escaper->escapeHtml(__('Settings')) ?>
+        </a>
+    </div>
+
+    <?php foreach ($periods as $key => $label):
+        $t = $totals[$key];
+        $cards = [
+            [(string) $t['carts'], __('Carts reminded'), false],
+            [(string) $t['emails'], __('Emails sent'), false],
+            [$viewModel->percent($t['clicked'], $t['carts']), __('Clicked back to cart'), false],
+            [
+                (string) $t['recovered'],
+                __('Orders recovered (%1)', $viewModel->percent($t['recovered'], $t['carts'])),
+                false
+            ],
+            [$viewModel->formatBase((float) $t['revenue']), __('Recovered revenue'), true],
+        ];
+        ?>
+        <h2 class="meetmage-ac-heading"><?= $escaper->escapeHtml($label) ?></h2>
+        <div class="meetmage-ac-cards">
+            <?php foreach ($cards as [$value, $caption, $strong]): ?>
+                <div class="meetmage-ac-card<?= $strong ? ' meetmage-ac-card-strong' : '' ?>">
+                    <span class="meetmage-ac-value"><?= $escaper->escapeHtml($value) ?></span>
+                    <span><?= $escaper->escapeHtml($caption) ?></span>
+                </div>
+            <?php endforeach; ?>
+        </div>
+    <?php endforeach; ?>
+
+    <h2 class="meetmage-ac-heading"><?= $escaper->escapeHtml(__('Latest reminders')) ?></h2>
+    <?php if (!$rows): ?>
+        <p><?= $escaper->escapeHtml($emptyText) ?></p>
+    <?php else: ?>
+        <table class="data-grid meetmage-ac-table">
+            <thead>
+            <tr>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Last email')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Customer')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Store view')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Cart total')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Emails')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Clicked')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Code')) ?></th>
+                <th class="data-grid-th"><?= $escaper->escapeHtml(__('Status')) ?></th>
+            </tr>
+            </thead>
+            <tbody>
+            <?php foreach ($rows as $row):
+                $recovered = $row['order_id'] && $row['status'] === $viewModel->getRecoveredStatus();
+                $clicked = $row['clicked_at'] ? __('Yes (%1)', (int) $row['clicks']) : '–';
+                ?>
+                <tr>
+                    <td><?= $escaper->escapeHtml((string) $row['last_sent_at']) ?> UTC</td>
+                    <td>
+                        <?= $escaper->escapeHtml((string) ($row['customer_name'] ?: '')) ?><br>
+                        <span class="meetmage-ac-muted">
+                            <?= $escaper->escapeHtml((string) $row['customer_email']) ?>
+                        </span>
+                    </td>
+                    <td><?= $escaper->escapeHtml($viewModel->getStoreName((int) $row['store_id'])) ?></td>
+                    <td><?= $escaper->escapeHtml($viewModel->formatBase((float) $row['cart_total'])) ?></td>
+                    <td><?= (int) $row['emails_sent'] ?></td>
+                    <td><?= $escaper->escapeHtml($clicked) ?></td>
+                    <td><?= $escaper->escapeHtml((string) ($row['coupon_code'] ?: '–')) ?></td>
+                    <td>
+                        <?= $escaper->escapeHtml($viewModel->getStatusLabel((string) $row['status'])) ?>
+                        <?php if ($recovered): ?>
+                            <br><a href="<?= $escaper->escapeUrl($viewModel->getOrderUrl((int) $row['order_id'])) ?>">
+                                #<?= $escaper->escapeHtml((string) $row['order_increment_id']) ?>
+                            </a>
+                            (<?= $escaper->escapeHtml($viewModel->formatBase((float) $row['recovered_amount'])) ?>)
+                        <?php endif; ?>
+                    </td>
+                </tr>
+            <?php endforeach; ?>
+            </tbody>
+        </table>
+    <?php endif; ?>
+</div>
