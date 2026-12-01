@@ -1,5 +1,7 @@
 # Abandoned Cart Emails for Magento 2
 
+![Abandoned Cart Emails for Magento 2](docs/images/hero.webp)
+
 Free abandoned cart emails for Magento 2 and Adobe Commerce. When a shopper leaves items in the cart, the store
 sends a short sequence of reminders (up to three), each with the cart items and a button that brings the cart
 back. The last one can include a one-time discount code. A report shows how many orders and how much revenue the
