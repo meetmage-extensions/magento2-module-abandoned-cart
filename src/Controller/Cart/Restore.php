@@ -143,8 +143,9 @@ class Restore implements HttpGetActionInterface
     }
 
     /**
-     * Refresh the cart's prices and put the reminder's discount code on it (if any, and the
-     * cart has no code yet).
+     * Refresh the cart's prices and apply the reminder's discount code.
+     *
+     * The code is only applied when the reminder has one and the cart has no code yet.
      *
      * @param Quote $quote
      * @param string $code
