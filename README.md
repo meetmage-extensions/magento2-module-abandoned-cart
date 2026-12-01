@@ -9,7 +9,7 @@ reminders brought back.
 
 Everything runs inside Magento with its own email settings: no Mailchimp, Klaviyo or other paid email service.
 
-> **Status:** in development, not released yet.
+> Tested on Magento Open Source 2.4.9 with the Hyvä Theme storefront and the Luma checkout.
 
 [![CI](https://github.com/meetmage-extensions/magento2-module-abandoned-cart/actions/workflows/ci.yml/badge.svg)](https://github.com/meetmage-extensions/magento2-module-abandoned-cart/actions/workflows/ci.yml)
 ![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)

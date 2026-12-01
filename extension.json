@@ -2,7 +2,7 @@
     "name": "Abandoned Cart Emails",
     "slug": "abandoned-cart",
     "version": "1.0.0",
-    "released": null,
+    "released": "2026-12-01",
     "packagist": "meetmage/module-abandoned-cart",
     "description": "Free abandoned cart emails for Magento 2: a sequence of up to three reminders with the cart items, one-click cart restore, one-time discount codes, unsubscribe links and a recovered-revenue report. Runs inside Magento with its own email settings, no paid email service needed.",
     "shortDescription": "Abandoned cart reminder emails with cart restore, one-time discount codes and a recovered-revenue report",
@@ -89,5 +89,5 @@
         }
     ],
     "documentation": "https://github.com/meetmage-extensions/magento2-module-abandoned-cart#readme",
-    "status": "in-development"
+    "status": "released"
 }
